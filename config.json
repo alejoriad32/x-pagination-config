@@ -1,0 +1,116 @@
+{
+  "version": "2.1.0",
+  "lastUpdated": "2026-07-15T00:00:00Z",
+  "author": "X Pagination Team",
+  "description": "Remote config for X.com pagination with strict 1-video lock feature",
+  
+  "selectors": {
+    "timelineWrapper": "div[data-testid='primaryColumn']",
+    "tweetArticle": "article[data-testid='tweet']",
+    "videoContainer": "div[data-testid='videoPlayer']",
+    "videoSwipeWrapper": "div[class*='swipe-wrapper'], div[class*='VideoSwipeContainer']",
+    "videoElement": "video",
+    "videoPlayerRoot": "div[data-testid='videoComponent']",
+    "videoOverlay": "div[class*='video-overlay']",
+    "videoCloseButton": "button[aria-label*='Close'], button[data-testid='app-bar-close']",
+    "videoNavigationDots": "div[class*='pagination-dots']",
+    "videoSwipeIndicator": "div[class*='swipe-indicator']"
+  },
+  
+  "fallbackSelectors": {
+    "videoContainer": [
+      "div[data-testid='videoPlayer']",
+      "div[class*='VideoPlayer']",
+      "div[class*='video-player']",
+      "video[poster]"
+    ],
+    "videoSwipeWrapper": [
+      "div[class*='swipe-wrapper']",
+      "div[class*='VideoSwipeContainer']",
+      "div[class*='vertical-video']",
+      "div[aria-label*='Video player']"
+    ],
+    "videoCloseButton": [
+      "button[aria-label*='Close']",
+      "button[data-testid='app-bar-close']",
+      "button[class*='close-button']",
+      "div[role='button'][aria-label*='Close']"
+    ]
+  },
+  
+  "videoSettings": {
+    "strictOneVideoLock": true,
+    "enableFeature": true,
+    "lockMode": "full",
+    "preventedEvents": ["touchstart", "touchmove", "touchend", "wheel", "keydown", "swipe"],
+    "allowedKeys": ["Escape"],
+    "preventedKeys": ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Space"],
+    "transitionTriggerMethod": "simulateSwipeUp",
+    "injectedControlsClass": "x-pagination-video-nav",
+    "showCustomControls": true,
+    "autoDetectVideoMode": true,
+    "videoModeIndicators": [
+      "div[class*='swipe-wrapper']",
+      "div[aria-label*='Swipeable']"
+    ]
+  },
+  
+  "videoControls": {
+    "showExitButton": true,
+    "exitButtonText": "Exit Video (ESC)",
+    "exitButtonPosition": "top-right",
+    "showLockMessage": true,
+    "lockMessageText": "Video swipe navigation disabled by X Pagination",
+    "lockMessageDuration": 3000,
+    "lockMessagePosition": "bottom-center"
+  },
+  
+  "eventBlockingConfig": {
+    "blockCapture": true,
+    "blockBubble": true,
+    "usePreventDefault": true,
+    "useStopPropagation": true,
+    "useStopImmediatePropagation": true,
+    "priority": 999999
+  },
+  
+  "observerSettings": {
+    "videoModeCheckInterval": 500,
+    "videoModeDebounce": 300,
+    "mutationObserverOptions": {
+      "childList": true,
+      "subtree": true,
+      "attributes": true,
+      "attributeFilter": ["class", "style", "aria-hidden"]
+    }
+  },
+  
+  "api": {
+    "graphqlEndpoints": ["HomeTimeline", "UserTweets", "SearchTimeline"],
+    "videoEndpoints": ["VideoTimeline", "GetVideoRecommendations", "SwipeToWatch"],
+    "interceptVideoRequests": false
+  },
+  
+  "pagination": {
+    "tweetsPerPage": 20,
+    "maxPageButtons": 7,
+    "scrollTopOffset": 0,
+    "debounceDelay": 300
+  },
+  
+  "theme": {
+    "useNativeColors": true,
+    "customColors": {
+      "lockMessageBg": "rgba(29, 155, 240, 0.9)",
+      "lockMessageText": "#ffffff",
+      "exitButtonBg": "rgba(0, 0, 0, 0.5)",
+      "exitButtonHover": "rgba(29, 155, 240, 0.9)"
+    }
+  },
+  
+  "debug": {
+    "enableLogging": true,
+    "logPrefix": "[X Pagination Video Lock]",
+    "verboseMode": false
+  }
+}
